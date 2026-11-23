@@ -1,5 +1,5 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '../supabaseClient';
 import { DragHandle } from '../assets/DragHandle';
 import DicePoolPopup from './DicePoolPopup';
@@ -282,39 +282,14 @@ export default function SWNotes() {
   const [existingNPCsList, setExistingNPCsList] = useState([]); // List of NPCs for current player
   const [selectedExistingNPC, setSelectedExistingNPC] = useState(null); // Currently selected NPC to add
   const [addExistingNPCPos, setAddExistingNPCPos] = useState({ top: 0, left: 0 });
-  const [existingNPCSearch, setExistingNPCSearch] = useState('');
 
   // Add Existing Note state
   const [showAddExistingNote, setShowAddExistingNote] = useState(null); // ID of place to add existing note to
   const [existingNotesList, setExistingNotesList] = useState([]); // List of notes with Part_of_Place = 0
   const [selectedExistingNote, setSelectedExistingNote] = useState(null); // Currently selected note to add
   const [addExistingNotePos, setAddExistingNotePos] = useState({ top: 0, left: 0 });
-  const [existingNoteSearch, setExistingNoteSearch] = useState('');
   const [skillCheckFormPos, setSkillCheckFormPos] = useState({ top: 0, left: 0 });
   const [skillCheckFieldsLocked, setSkillCheckFieldsLocked] = useState(false);
-
-  const sortedExistingNPCs = useMemo(() => {
-    return [...existingNPCsList].sort((a, b) => (a.Name || '').localeCompare(b.Name || ''));
-  }, [existingNPCsList]);
-
-  const filteredExistingNPCs = useMemo(() => {
-    const term = existingNPCSearch.trim().toLowerCase();
-    if (!term) return sortedExistingNPCs;
-    return sortedExistingNPCs.filter((npc) =>
-      (npc.Name || '').toLowerCase().includes(term) ||
-      (npc.races?.name || '').toLowerCase().includes(term)
-    );
-  }, [sortedExistingNPCs, existingNPCSearch]);
-
-  const sortedExistingNotes = useMemo(() => {
-    return [...existingNotesList].sort((a, b) => (a.Place_Name || '').localeCompare(b.Place_Name || ''));
-  }, [existingNotesList]);
-
-  const filteredExistingNotes = useMemo(() => {
-    const term = existingNoteSearch.trim().toLowerCase();
-    if (!term) return sortedExistingNotes;
-    return sortedExistingNotes.filter((note) => (note.Place_Name || '').toLowerCase().includes(term));
-  }, [sortedExistingNotes, existingNoteSearch]);
 
   const getAnchoredMenuPosition = (buttonEl, menuWidth = 160) => {
     const rect = buttonEl.getBoundingClientRect();
@@ -401,7 +376,7 @@ export default function SWNotes() {
     try {
       const { data, error } = await supabase
         .from('SW_campaign_notes')
-        .select('id, Place_Name, Order, Part_of_Place, Description, PictureID, Note_Date, Date_Order')
+        .select('id, Place_Name, Order, Part_of_Place, Description, PictureID')
         .eq('CampaignID', campaignId)
         .or('Part_of_Place.eq.0,Part_of_Place.is.null')
         .order('Order', { ascending: true });
@@ -504,7 +479,7 @@ export default function SWNotes() {
     try {
       const { data, error } = await supabase
         .from('SW_campaign_notes')
-        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID, Note_Date, Date_Order')
+        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID')
         .eq('CampaignID', campaignId)
         .order('Order', { ascending: true });
       if (error) throw error;
@@ -738,7 +713,7 @@ export default function SWNotes() {
       // After reordering, fetch all top-level places and renumber them sequentially
       const { data: allTopLevelPlaces, error: fetchError } = await supabase
         .from('SW_campaign_notes')
-        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID, Note_Date, Date_Order')
+        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID')
         .eq('Part_of_Place', 0)
         .eq('CampaignID', parseInt(campaignId, 10))
         .order('Order', { ascending: true });
@@ -822,7 +797,7 @@ export default function SWNotes() {
     try {
       const { data, error } = await supabase
         .from('SW_campaign_notes')
-        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID, Note_Date, Date_Order')
+        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID')
         .eq('id', noteId)
         .single();
 
@@ -859,7 +834,7 @@ export default function SWNotes() {
       // Fetch the parent note to get its Part_of_Place field (which contains comma-separated child IDs)
       const { data: parentNote, error: parentError } = await supabase
         .from('SW_campaign_notes')
-        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID, Note_Date, Date_Order')
+        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID')
         .eq('id', noteId)
         .single();
 
@@ -876,7 +851,7 @@ export default function SWNotes() {
       if (childIds.length > 0) {
         const { data, error: childrenError } = await supabase
           .from('SW_campaign_notes')
-          .select('id, Place_Name, Description, Part_of_Place, Order, PictureID, Note_Date, Date_Order')
+          .select('id, Place_Name, Description, Part_of_Place, Order, PictureID')
           .in('id', childIds)
           .order('Order', { ascending: true });
 
@@ -925,7 +900,7 @@ export default function SWNotes() {
         // Fetch child notes of the current parent
         const { data, error } = await supabase
           .from('SW_campaign_notes')
-          .select('id, Place_Name, Description, Part_of_Place, Order, PictureID, Note_Date, Date_Order')
+          .select('id, Place_Name, Description, Part_of_Place, Order, PictureID')
           .eq('Part_of_Place', parentId)
           .order('Order', { ascending: true });
 
@@ -1449,7 +1424,7 @@ export default function SWNotes() {
         .from('SW_campaign_notes')
         .update({ Part_of_Place: newPartOfPlace })
         .eq('id', note.id)
-        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID, Note_Date, Date_Order')
+        .select('id, Place_Name, Description, Part_of_Place, Order, PictureID')
         .single();
 
       if (updateError) throw updateError;
@@ -2092,8 +2067,6 @@ export default function SWNotes() {
         return addExistingNPCPos;
       case 'existing-note':
         return addExistingNotePos;
-      case 'skill-check':
-        return skillCheckFormPos;
       default:
         return { top: 0, left: 0 };
     }
@@ -2112,9 +2085,6 @@ export default function SWNotes() {
         break;
       case 'existing-note':
         setAddExistingNotePos(nextPos);
-        break;
-      case 'skill-check':
-        setSkillCheckFormPos(nextPos);
         break;
       default:
         break;
@@ -2162,8 +2132,6 @@ export default function SWNotes() {
   const noteRefs = useRef({});
   const npcRefs = useRef({});
   const editDescriptionRef = useRef(null);
-  // Refs for each place column, used to anchor Add Note/Add NPC popups over the clicked column
-  const columnRefs = useRef({});
 
   const autoResizeTextarea = (textareaEl) => {
     if (!textareaEl) return;
@@ -2352,10 +2320,7 @@ export default function SWNotes() {
           const childPlaces = getChildPlaces(place.id);
           return (
             <div key={place.id} className="flex shrink-0">
-              <div
-                ref={(el) => { columnRefs.current[place.id] = el; }}
-                className="w-[28rem] bg-white border-r border-gray-300 p-2 overflow-y-auto flex flex-col relative"
-              >
+              <div className="w-[28rem] bg-white border-r border-gray-300 p-2 overflow-y-auto flex flex-col relative">
               {/* Back Button and Dropdown Menu */}
               <div className="flex items-center justify-between mb-2 relative z-20">
                 {index === 0 && selectedHierarchy.length > 0 && (
@@ -2448,7 +2413,7 @@ export default function SWNotes() {
                               const { data: insertedNote, error } = await supabase
                                 .from('SW_campaign_notes')
                                 .insert([payload])
-                                .select('id, Place_Name, Description, Part_of_Place, Order, PictureID, Note_Date, Date_Order')
+                                .select('id, Place_Name, Description, Part_of_Place, Order, PictureID')
                                 .single();
 
                               if (error) throw error;
@@ -2938,7 +2903,7 @@ export default function SWNotes() {
                     <div>
                       <label className="block font-medium text-gray-700 mb-1">Skills</label>
                       <div className="flex gap-2">
-                        <select id="edit-npc-skill-select" className="flex-1 min-w-0 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
+                        <select id="edit-npc-skill-select" className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
                           <option value="">-- Select Skill --</option>
                           {skillsList.map((skill) => (
                             <option key={skill.id} value={skill.skill}>{skill.skill}</option>
@@ -2969,7 +2934,7 @@ export default function SWNotes() {
                     <div>
                       <label className="block font-medium text-gray-700 mb-1">Abilities</label>
                       <div className="flex gap-2">
-                        <select id="edit-npc-ability-select" className="flex-1 min-w-0 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
+                        <select id="edit-npc-ability-select" className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
                           <option value="">-- Select Ability --</option>
                           {abilitiesList.map((a) => (
                             <option key={a.id} value={a.ability}>{a.ability}</option>
@@ -2999,7 +2964,7 @@ export default function SWNotes() {
                     <div>
                       <label className="block font-medium text-gray-700 mb-1">Force Abilities</label>
                       <div className="flex gap-2">
-                        <select id="edit-npc-force-ability-select" className="flex-1 min-w-0 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
+                        <select id="edit-npc-force-ability-select" className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
                           <option value="">-- Select Force Ability --</option>
                           {forceTalentsList.map((a) => (
                             <option key={a.id} value={a.talent_name}>{a.talent_name}</option>
@@ -3030,7 +2995,7 @@ export default function SWNotes() {
                     <div>
                       <label className="block font-medium text-gray-700 mb-1">Equipment</label>
                       <div className="flex gap-2">
-                        <select id="edit-npc-equipment-select" className="flex-1 min-w-0 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
+                        <select id="edit-npc-equipment-select" className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
                           <option value="">-- Select Equipment --</option>
                           {equipmentList.map((e) => (
                             <option key={e.id} value={e.name}>{e.name}</option>
@@ -3082,29 +3047,27 @@ export default function SWNotes() {
               {/* Race, Picture, and Description */}
               {!editingNPCId && (
                 <>
-                  <div className="mb-4">
+                  <div className="mb-4" style={{ overflow: 'hidden' }}>
                     {(() => {
                       console.log('NPC PictureID:', selectedNPC.PictureID, 'for NPC:', selectedNPC.Name);
                       if (selectedNPC.PictureID) {
                         return (
-                          <div className="mb-3 flex justify-center rounded border border-gray-300 bg-gray-50 p-1">
-                            <img
-                              src={getSwPictureUrl(selectedNPC.PictureID)}
-                              alt={selectedNPC.Name}
-                              className="max-w-full rounded object-contain cursor-zoom-in"
-                              style={{ width: '200px', height: '240px', display: 'block' }}
-                              role="button"
-                              tabIndex={0}
-                              onClick={() => openImagePreview(getSwPictureUrl(selectedNPC.PictureID), selectedNPC.Name)}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                  e.preventDefault();
-                                  openImagePreview(getSwPictureUrl(selectedNPC.PictureID), selectedNPC.Name);
-                                }
-                              }}
-                              onError={e => { e.currentTarget.style.display = 'none'; }}
-                            />
-                          </div>
+                          <img
+                            src={getSwPictureUrl(selectedNPC.PictureID)}
+                            alt={selectedNPC.Name}
+                            className="rounded"
+                            style={{ width: '200px', height: '240px', float: 'right', marginLeft: '1rem', marginBottom: '1rem', objectFit: 'contain', display: 'block' }}
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => openImagePreview(getSwPictureUrl(selectedNPC.PictureID), selectedNPC.Name)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                openImagePreview(getSwPictureUrl(selectedNPC.PictureID), selectedNPC.Name);
+                              }
+                            }}
+                            onError={e => { e.target.style.display = 'none'; }}
+                          />
                         );
                       }
                       return null;
@@ -3137,21 +3100,14 @@ export default function SWNotes() {
                     <div className="mb-4">
                       <h4 className="text-xs font-bold text-gray-800 mb-2 border-b border-gray-800 pb-1">Abilities</h4>
                       <div className="space-y-2">
-                        {Object.entries(
-                          selectedNPC.Abilities.split(',')
-                            .map(a => a.trim())
-                            .filter(Boolean)
-                            .reduce((acc, name) => {
-                              acc[name] = (acc[name] || 0) + 1;
-                              return acc;
-                            }, {})
-                        )
-                          .sort(([a], [b]) => a.localeCompare(b))
-                          .map(([abilityName, level], idx) => {
+                        {selectedNPC.Abilities.split(',')
+                          .map(a => a.trim())
+                          .sort((a, b) => a.localeCompare(b))
+                          .map((abilityName, idx) => {
                             const description = abilityDescriptions[abilityName];
                             return (
                               <div key={idx} className="text-xs">
-                                <div className="font-semibold text-gray-800 border-b border-gray-800 inline-block pb-0.5">{abilityName} (Level {level})</div>
+                                <div className="font-semibold text-gray-800 border-b border-gray-800 inline-block pb-0.5">{abilityName}</div>
                                 {description && <div className="text-gray-600 text-xs mt-1">{description}</div>}
                               </div>
                             );
@@ -3173,21 +3129,14 @@ export default function SWNotes() {
                         </button>
                       </div>
                       <div className="space-y-2">
-                        {Object.entries(
-                          selectedNPC.Force_Abilities.split(',')
-                            .map((a) => a.trim())
-                            .filter(Boolean)
-                            .reduce((acc, name) => {
-                              acc[name] = (acc[name] || 0) + 1;
-                              return acc;
-                            }, {})
-                        )
-                          .sort(([a], [b]) => a.localeCompare(b))
-                          .map(([abilityName, level], idx) => {
+                        {selectedNPC.Force_Abilities.split(',')
+                          .map((a) => a.trim())
+                          .sort((a, b) => a.localeCompare(b))
+                          .map((abilityName, idx) => {
                             const description = forceAbilityDescriptions[abilityName];
                             return (
                               <div key={idx} className="text-xs">
-                                <div className="font-semibold text-gray-800 border-b border-gray-800 inline-block pb-0.5">{abilityName} (Level {level})</div>
+                                <div className="font-semibold text-gray-800 border-b border-gray-800 inline-block pb-0.5">{abilityName}</div>
                                 {description && <div className="text-gray-600 text-xs mt-1">{description}</div>}
                               </div>
                             );
@@ -3750,12 +3699,6 @@ export default function SWNotes() {
             overflowY: 'auto',
           }}
         >
-          <div
-            onMouseDown={(e) => handlePanelDragStart(e, 'skill-check')}
-            className="mb-2 px-2 py-1 bg-gray-300 rounded text-xs font-semibold text-gray-700 cursor-move select-none"
-          >
-            Move
-          </div>
           <div className="bg-white rounded-lg p-4">
             <h4 className="font-bold text-gray-800 mb-3 text-sm">
               {editingSkillCheckId ? 'Edit Skill Check' : 'Add Skill Check to'} {selectedHierarchy.find(p => p.id === showInlineAddSkillCheck)?.Place_Name || 'Note'}
@@ -3900,7 +3843,6 @@ export default function SWNotes() {
                     alert('NPC added successfully!');
                     setShowAddExistingNPC(null);
                     setSelectedExistingNPC(null);
-                    setExistingNPCSearch('');
                     if (updatedNpc) {
                       upsertNpcInState(updatedNpc);
                     }
@@ -3920,7 +3862,6 @@ export default function SWNotes() {
                 onClick={() => {
                   setShowAddExistingNPC(null);
                   setSelectedExistingNPC(null);
-                  setExistingNPCSearch('');
                 }}
                 className="flex-1 px-2 py-1 bg-gray-400 text-white text-xs rounded hover:bg-gray-500 transition"
               >
@@ -3931,13 +3872,6 @@ export default function SWNotes() {
             {/* NPC Selection Dropdown */}
             <div className="mb-4">
               <label className="block text-xs font-medium text-gray-700 mb-2">Select NPC</label>
-              <input
-                type="text"
-                value={existingNPCSearch}
-                onChange={(e) => setExistingNPCSearch(e.target.value)}
-                placeholder="Search NPCs..."
-                className="w-full mb-2 px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500"
-              />
               <select
                 value={selectedExistingNPC?.id || ''}
                 onChange={(e) => {
@@ -3947,7 +3881,7 @@ export default function SWNotes() {
                 className="w-full px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500"
               >
                 <option value="">-- Select an NPC --</option>
-                {filteredExistingNPCs.map((npc) => (
+                {existingNPCsList.map((npc) => (
                   <option key={npc.id} value={npc.id}>
                     {npc.Name} {npc.races ? `(${npc.races.name})` : ''}
                   </option>
@@ -4078,7 +4012,7 @@ export default function SWNotes() {
                       .from('SW_campaign_notes')
                       .update({ Part_of_Place: newPartOfPlace })
                       .eq('id', selectedExistingNote.id)
-                      .select('id, Place_Name, Description, Part_of_Place, Order, PictureID, Note_Date, Date_Order')
+                      .select('id, Place_Name, Description, Part_of_Place, Order, PictureID')
                       .single();
 
                     if (updateError) throw updateError;
@@ -4086,7 +4020,6 @@ export default function SWNotes() {
                     alert('Note added successfully!');
                     setShowAddExistingNote(null);
                     setSelectedExistingNote(null);
-                    setExistingNoteSearch('');
                     if (updatedNote) {
                       upsertNoteInState(updatedNote);
                     }
@@ -4106,7 +4039,6 @@ export default function SWNotes() {
                 onClick={() => {
                   setShowAddExistingNote(null);
                   setSelectedExistingNote(null);
-                  setExistingNoteSearch('');
                 }}
                 className="flex-1 px-2 py-1 bg-gray-400 text-white text-xs rounded hover:bg-gray-500 transition"
               >
@@ -4117,13 +4049,6 @@ export default function SWNotes() {
             {/* Note Selection Dropdown */}
             <div className="mb-4">
               <label className="block text-xs font-medium text-gray-700 mb-2">Select Note</label>
-              <input
-                type="text"
-                value={existingNoteSearch}
-                onChange={(e) => setExistingNoteSearch(e.target.value)}
-                placeholder="Search notes..."
-                className="w-full mb-2 px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500"
-              />
               <select
                 value={selectedExistingNote?.id || ''}
                 onChange={(e) => {
@@ -4133,7 +4058,7 @@ export default function SWNotes() {
                 className="w-full px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500"
               >
                 <option value="">-- Select a Note --</option>
-                {filteredExistingNotes.map((note) => (
+                {existingNotesList.map((note) => (
                   <option key={note.id} value={note.id}>
                     {note.Place_Name}
                   </option>
@@ -4207,13 +4132,10 @@ export default function SWNotes() {
                 )}
                 <button
                   onClick={() => {
-                    const columnEl = columnRefs.current[place.id];
-                    const columnRect = columnEl ? columnEl.getBoundingClientRect() : null;
-                    setInlineAddNotePos(
-                      columnRect
-                        ? { top: columnRect.top + 20, left: columnRect.left + 20 }
-                        : { top: dropdownPos.top, left: dropdownPos.left + 160 }
-                    );
+                    setInlineAddNotePos({
+                      top: dropdownPos.top,
+                      left: dropdownPos.left + 160,
+                    });
                     setShowInlineAddNote(place.id);
                     setInlinePlaceName('');
                     setInlineDescription('');
@@ -4225,13 +4147,10 @@ export default function SWNotes() {
                 </button>
                 <button
                   onClick={() => {
-                    const columnEl = columnRefs.current[place.id];
-                    const columnRect = columnEl ? columnEl.getBoundingClientRect() : null;
-                    setInlineAddNPCPos(
-                      columnRect
-                        ? { top: columnRect.top + 20, left: columnRect.left + 20 }
-                        : { top: dropdownPos.top, left: dropdownPos.left + 160 }
-                    );
+                    setInlineAddNPCPos({
+                      top: dropdownPos.top,
+                      left: dropdownPos.left + 160,
+                    });
                     setShowInlineAddNPC(place.id);
                     setShowDropdown(null);
                   }}
@@ -4250,10 +4169,13 @@ export default function SWNotes() {
                 </button>
                 <button
                   onClick={async (e) => {
-                    setAddExistingNPCPos(getAnchoredPopupPosition(e.currentTarget, 500, 520));
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    setAddExistingNPCPos({
+                      top: rect.bottom + window.scrollY,
+                      left: rect.left + window.scrollX + 160,
+                    });
                     setShowAddExistingNPC(place.id);
                     setSelectedExistingNPC(null);
-                    setExistingNPCSearch('');
                     setShowDropdown(null);
                     await loadExistingNPCsForPlayer();
                   }}
@@ -4263,10 +4185,13 @@ export default function SWNotes() {
                 </button>
                 <button
                   onClick={async (e) => {
-                    setAddExistingNotePos(getAnchoredPopupPosition(e.currentTarget, 500, 520));
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    setAddExistingNotePos({
+                      top: rect.bottom + window.scrollY,
+                      left: rect.left + window.scrollX + 160,
+                    });
                     setShowAddExistingNote(place.id);
                     setSelectedExistingNote(null);
-                    setExistingNoteSearch('');
                     setShowDropdown(null);
                     await loadExistingNotesForCampaign();
                   }}

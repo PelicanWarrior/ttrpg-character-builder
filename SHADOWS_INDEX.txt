@@ -1,0 +1,666 @@
+=== SHADOWS OF THE OUTER RIM - CAMPAIGN INDEX ===
+
+Total Locations/Notes: 194
+
+--- QUICK REFERENCE ---
+
+
+12th:
+  141. 12th June 2026
+
+13th:
+  60. 13th February 2026
+
+1st:
+  46. 1st February 2026
+  154. 1st Floor
+
+24th:
+  131. 24th May 2026
+
+27th:
+  34. 27th December 2025
+  61. 27th February 2026
+
+28th:
+  94. 28th April 2026
+  151. 28th June 2026
+  178. 28th August 2026
+
+29th:
+  135. 29th May 2026
+
+2nd:
+  155. 2nd Floor
+
+3rd:
+  156. 3rd Floor
+
+4th:
+  160. 4th Floor
+  189. 4th September 2026
+
+5th:
+  161. 5th Floor
+
+7th:
+  173. 7th August 2026
+
+8th:
+  116. 8th May 2026
+
+Acklay:
+  38. Acklay Enclosure
+
+After:
+  140. After the Mustafar Mission
+
+Arena:
+  176. Arena Fliers
+
+Ash:
+  74. Ash and Alloy Arms
+
+Beacon:
+  55. Beacon Alpha (North)
+  56. Beacon Beta (East)
+  57. Beacon Gamma (South)
+  58. Beacon Delta (West)
+
+Black:
+  119. Black Sun/Nightsister Accord Meeting
+  124. Black Sun Meeting
+  181. Black Sun Meeting — Kamino Reconnaissance
+
+Blackline:
+  167. Blackline Chop Shop
+
+Blue:
+  193. Blue Phantom Striders
+
+Bonefang:
+  66. Bonefang Pursuit Pack
+
+Campaign:
+  89. Campaign Ideas
+
+Cantina:
+  51. Cantina / Common Hall
+
+Carthinia:
+  92. Carthinia, Moon of Dathomir
+
+Chains:
+  30. Chains of the Stains
+
+Chime:
+  126. Chime and Thread Clothier
+
+Coruscant:
+  142. Coruscant
+
+Creature:
+  168. Creature Battle
+
+Darth:
+  105. Darth Nihilus and the Holocron Trail
+
+Drosskar:
+  99. Drosskar
+
+Dual:
+  8. Dual Podracing
+
+Dune:
+  5. Dune Cantina
+
+Dustglass:
+  128. Dustglass Reliquary
+
+Duststalker:
+  40. Duststalker Serpent Enclosure
+
+Earl's:
+  149. Earl's House
+
+Eclipse:
+  24. Eclipse Harbinger
+
+Factory:
+  107. Factory Entrance
+
+Filterhouse:
+  75. Filterhouse Nine
+
+Hanger:
+  26. Hanger
+
+Hearthveil:
+  118. Hearthveil Settlement
+  145. Hearthveil Hardware Store
+  146. Hearthveil Clinic
+  147. Hearthveil Grocer
+
+History::
+  103. History: The Old Republic Origin
+
+Hollow:
+  106. Hollow Resonance and the Ashen Boons
+
+Holocron:
+  91. Holocron Vision - The Shards of Jedha
+
+Hund:
+  28. Hund Lyr’s Base
+  35. Hund Lyr's Menagarie
+
+IF:
+  43. IF IN JAIL
+
+Infirmiry:
+  9. Infirmiry
+
+Iron:
+  165. Iron Ring Arena
+
+Items:
+  29. Items in the office
+
+Jawa:
+  31. Jawa Explosive Collar
+
+Jedha:
+  113. Jedha
+
+Jedi:
+  153. Jedi Temple
+
+Kamino:
+  123. Kamino Seizure Gambit
+  182. Kamino
+
+Kashyyyk:
+  191. Kashyyyk
+
+Kelnan's:
+  139. Kelnan's Hanger
+
+Kesh:
+  174. Kesh Ral's Ord Mantell Run
+
+Kessel:
+  170. Kessel Sabacc
+
+Klemob:
+  163. Klemob Hangar
+
+Kragmaw:
+  120. Kragmaw Reclamation Security
+
+Lantern:
+  127. Lantern Archive Scriptorium
+
+Lekku:
+  18. Lekku Threads
+
+Lessu:
+  10. Lessu, Ryloth
+  11. Lessu Spaceport
+
+Level:
+  101. Level 1 (The Stripped Upper Works)
+  102. Level 2 (The Sealed Harmonic Vault)
+
+Lohwrick's:
+  190. Lohwrick's Past
+
+Main:
+  48. Main Homestead Dome (Central Living Quarters)
+  184. Main Event
+
+Malachor:
+  67. Malachor V
+
+Malcom's:
+  150. Malcom's Workshop
+
+Mechanic's:
+  49. Mechanic's Bay & Tool Shed
+
+Meeting:
+  152. Meeting with Thedic Fling
+  180. Meeting with Thedic — Black Sun Negotiation
+
+Mesa:
+  12. Mesa Mechanics
+
+Moisture:
+  45. Moisture Farm Outpost, Tatooine
+  54. Moisture Beacons
+
+Mos:
+  1. Mos Dustfall, Tatooine
+  2. Mos Dustfall Hangar
+  6. Mos Dustfall Outpost
+  7. Mos Dustfall Prison
+
+Mustafar:
+  93. Mustafar
+
+My:
+  33. My Notes
+
+NARRATIVE:
+  22. NARRATIVE EPSIODE I
+  63. NARRATIVE EPISODE II
+
+Nabat's:
+  65. Nabat's Lantern, Ryloth
+
+Nebula:
+  194. Nebula Viper Squadron
+
+Nexu:
+  36. Nexu Enclosure
+
+Null:
+  76. Null Signal Kiosk
+
+Nyx:
+  133. Nyx & Tol
+
+Nyx's:
+  134. Nyx's Force Experience
+
+Order:
+  41. Order of the Shattered Light
+
+Pantora:
+  137. Pantora
+
+Pilgrim's:
+  125. Pilgrim's Rest Provisioner
+
+Pilot’s:
+  15. Pilot’s Gear Emporium
+
+Podracing:
+  27. Podracing Teams
+
+Quelith:
+  71. Quelith, Moon
+
+R1:
+  79. R1 - Surface Scar Entrance
+
+R10:
+  88. R10 - Emergency Vent Ladder [Optional Shortcut]
+
+R2:
+  80. R2 - Collapsed Access Throat
+
+R3:
+  81. R3 - Pressure Lock Vestibule
+
+R4:
+  82. R4 - Hall of Resonant Ribs
+
+R5:
+  83. R5 - Droid Maintenance Bay
+
+R6:
+  84. R6 - Reactor Feed Crypt
+
+R7:
+  85. R7 - Interceptor Gantry Vault
+
+R8:
+  86. R8 - Bridge
+
+R9:
+  87. R9 - Sealed Reliquary Side Chamber [Optional]
+
+Race:
+  187. Race 1 - Uscru Circuit
+
+Rancor:
+  37. Rancor Enclosure
+
+Rapa:
+  117. Rapa Intro
+
+Rapa's:
+  132. Rapa's History
+  136. Rapa's Force Experience
+
+Red:
+  73. Red Ledger Exchange
+
+Redline:
+  186. Redline Racers
+
+Resolution:
+  62. Resolution
+
+Ro:
+  138. Ro Station
+
+Ryll:
+  14. Ryll Runner Outpost
+  17. Ryll Root Emporium
+
+Ryloth:
+  68. Ryloth
+
+Sandscraper:
+  4. Sandscraper Market
+
+Scrapper's:
+  69. Scrapper's Mercy
+
+Sensor:
+  50. Sensor & Control Hut
+
+Spinwheel:
+  171. Spinwheel
+
+Starlight:
+  13. Starlight Traders
+
+Start:
+  44. Start of Moisture Farm Mission
+
+Stellar:
+  162. Stellar Astrogation
+
+Storage:
+  52. Storage Annex & Hidden Cache Building
+
+Story:
+  185. Story Beat
+
+THIS:
+  175. THIS SESSION
+
+Tatooine:
+  70. Tatooine
+
+Team:
+  169. Team Battle
+
+Thal:
+  42. Thal Voss’s Plan
+
+The:
+  3. The Rusty Forge
+  16. The Crimson Lekku Market
+  19. The Octagon
+  20. The Ryloth Archives
+  21. The Spire’s Edge Tavern
+  23. The Debt and the Deal
+  32. The Mission
+  47. The Deepforge, Glee Anselm
+  53. The Hidden Credits Cache
+  59. The Players have retreived the Ship Part
+  64. The Black Sun
+  72. The Bent Coil
+  77. The Last Ratchet
+  78. The Ashen Testament
+  90. The Ashen Talon (Interceptor)
+  95. The Hutt Cartel
+  96. The Grand Hutt Council
+  97. The Black Sun Council
+  100. The Resonance Foundry
+  104. The Nihilus Annotation
+  108. The Machine Floor
+  109. The Abandoned Office
+  110. The Testing Floor
+  111. The Living Quarters
+  112. The Research Office
+  115. The Luminous Hollows
+  129. The Quiet Cup
+  130. The Blind Antechamber (Non-Force Entrance)
+  144. The Split Sabacc
+  148. The Hearthveil Tap
+  172. The Race Board
+  188. The Bribe
+
+Thedic:
+  122. Thedic Fling - Black Sun Dossier
+  177. Thedic Meets Eril
+  179. Thedic Fling
+
+Tipoca:
+  183. Tipoca City
+
+Tols:
+  158. Tols Race Story
+
+Trade:
+  121. Trade Federation Shadow Contract
+
+Tri-Bay:
+  164. Tri-Bay Kestrel Hangar
+
+Uscru:
+  143. Uscru District
+  157. Uscru Racing Circuit
+
+Vael:
+  114. Vael Tarris, The Pale City of Jedha
+
+Varactyl:
+  39. Varactyl Enclosure
+
+Vethara:
+  98. Vethara
+
+Vey:
+  166. Vey Salvage & Repair
+
+Vroshyr's:
+  192. Vroshyr's Rest
+
+Zero:
+  159. Zero Dawn Speedworks
+
+Zorba’s:
+  25. Zorba’s Speech (via TC-7)
+
+
+--- FULL LISTING ---
+
+1. Mos Dustfall, Tatooine
+2. Mos Dustfall Hangar
+3. The Rusty Forge
+4. Sandscraper Market
+5. Dune Cantina
+6. Mos Dustfall Outpost
+7. Mos Dustfall Prison
+8. Dual Podracing
+9. Infirmiry
+10. Lessu, Ryloth
+11. Lessu Spaceport
+12. Mesa Mechanics
+13. Starlight Traders
+14. Ryll Runner Outpost
+15. Pilot’s Gear Emporium
+16. The Crimson Lekku Market
+17. Ryll Root Emporium
+18. Lekku Threads
+19. The Octagon
+20. The Ryloth Archives
+21. The Spire’s Edge Tavern
+22. NARRATIVE EPSIODE I
+23. The Debt and the Deal
+24. Eclipse Harbinger
+25. Zorba’s Speech (via TC-7)
+26. Hanger
+27. Podracing Teams
+28. Hund Lyr’s Base
+29. Items in the office
+30. Chains of the Stains
+31. Jawa Explosive Collar
+32. The Mission
+33. My Notes
+34. 27th December 2025
+35. Hund Lyr's Menagarie
+36. Nexu Enclosure
+37. Rancor Enclosure
+38. Acklay Enclosure
+39. Varactyl Enclosure
+40. Duststalker Serpent Enclosure
+41. Order of the Shattered Light
+42. Thal Voss’s Plan
+43. IF IN JAIL
+44. Start of Moisture Farm Mission
+45. Moisture Farm Outpost, Tatooine
+46. 1st February 2026
+47. The Deepforge, Glee Anselm
+48. Main Homestead Dome (Central Living Quarters)
+49. Mechanic's Bay & Tool Shed
+50. Sensor & Control Hut
+51. Cantina / Common Hall
+52. Storage Annex & Hidden Cache Building
+53. The Hidden Credits Cache
+54. Moisture Beacons
+55. Beacon Alpha (North)
+56. Beacon Beta (East)
+57. Beacon Gamma (South)
+58. Beacon Delta (West)
+59. The Players have retreived the Ship Part
+60. 13th February 2026
+61. 27th February 2026
+62. Resolution
+63. NARRATIVE EPISODE II
+64. The Black Sun
+65. Nabat's Lantern, Ryloth
+66. Bonefang Pursuit Pack
+67. Malachor V
+68. Ryloth
+69. Scrapper's Mercy
+70. Tatooine
+71. Quelith, Moon
+72. The Bent Coil
+73. Red Ledger Exchange
+74. Ash and Alloy Arms
+75. Filterhouse Nine
+76. Null Signal Kiosk
+77. The Last Ratchet
+78. The Ashen Testament
+79. R1 - Surface Scar Entrance
+80. R2 - Collapsed Access Throat
+81. R3 - Pressure Lock Vestibule
+82. R4 - Hall of Resonant Ribs
+83. R5 - Droid Maintenance Bay
+84. R6 - Reactor Feed Crypt
+85. R7 - Interceptor Gantry Vault
+86. R8 - Bridge
+87. R9 - Sealed Reliquary Side Chamber [Optional]
+88. R10 - Emergency Vent Ladder [Optional Shortcut]
+89. Campaign Ideas
+90. The Ashen Talon (Interceptor)
+91. Holocron Vision - The Shards of Jedha
+92. Carthinia, Moon of Dathomir
+93. Mustafar
+94. 28th April 2026
+95. The Hutt Cartel
+96. The Grand Hutt Council
+97. The Black Sun Council
+98. Vethara
+99. Drosskar
+100. The Resonance Foundry
+101. Level 1 (The Stripped Upper Works)
+102. Level 2 (The Sealed Harmonic Vault)
+103. History: The Old Republic Origin
+104. The Nihilus Annotation
+105. Darth Nihilus and the Holocron Trail
+106. Hollow Resonance and the Ashen Boons
+107. Factory Entrance
+108. The Machine Floor
+109. The Abandoned Office
+110. The Testing Floor
+111. The Living Quarters
+112. The Research Office
+113. Jedha
+114. Vael Tarris, The Pale City of Jedha
+115. The Luminous Hollows
+116. 8th May 2026
+117. Rapa Intro
+118. Hearthveil Settlement
+119. Black Sun/Nightsister Accord Meeting
+120. Kragmaw Reclamation Security
+121. Trade Federation Shadow Contract
+122. Thedic Fling - Black Sun Dossier
+123. Kamino Seizure Gambit
+124. Black Sun Meeting
+125. Pilgrim's Rest Provisioner
+126. Chime and Thread Clothier
+127. Lantern Archive Scriptorium
+128. Dustglass Reliquary
+129. The Quiet Cup
+130. The Blind Antechamber (Non-Force Entrance)
+131. 24th May 2026
+132. Rapa's History
+133. Nyx & Tol
+134. Nyx's Force Experience
+135. 29th May 2026
+136. Rapa's Force Experience
+137. Pantora
+138. Ro Station
+139. Kelnan's Hanger
+140. After the Mustafar Mission
+141. 12th June 2026
+142. Coruscant
+143. Uscru District
+144. The Split Sabacc
+145. Hearthveil Hardware Store
+146. Hearthveil Clinic
+147. Hearthveil Grocer
+148. The Hearthveil Tap
+149. Earl's House
+150. Malcom's Workshop
+151. 28th June 2026
+152. Meeting with Thedic Fling
+153. Jedi Temple
+154. 1st Floor
+155. 2nd Floor
+156. 3rd Floor
+157. Uscru Racing Circuit
+158. Tols Race Story
+159. Zero Dawn Speedworks
+160. 4th Floor
+161. 5th Floor
+162. Stellar Astrogation
+163. Klemob Hangar
+164. Tri-Bay Kestrel Hangar
+165. Iron Ring Arena
+166. Vey Salvage & Repair
+167. Blackline Chop Shop
+168. Creature Battle
+169. Team Battle
+170. Kessel Sabacc
+171. Spinwheel
+172. The Race Board
+173. 7th August 2026
+174. Kesh Ral's Ord Mantell Run
+175. THIS SESSION
+176. Arena Fliers
+177. Thedic Meets Eril
+178. 28th August 2026
+179. Thedic Fling
+180. Meeting with Thedic — Black Sun Negotiation
+181. Black Sun Meeting — Kamino Reconnaissance
+182. Kamino
+183. Tipoca City
+184. Main Event
+185. Story Beat
+186. Redline Racers
+187. Race 1 - Uscru Circuit
+188. The Bribe
+189. 4th September 2026
+190. Lohwrick's Past
+191. Kashyyyk
+192. Vroshyr's Rest
+193. Blue Phantom Striders
+194. Nebula Viper Squadron
