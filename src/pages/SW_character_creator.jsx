@@ -2156,7 +2156,7 @@ export default function SWEotECharacterCreator() {
 
       {selectedRace && activeTab === 'Talent Tree' && specializations.length > 0 && (
         <div
-          className="border-2 border-black rounded-lg p-2 sm:p-4 md:p-6 w-full text-center mb-4"
+          className="border-2 border-black rounded-lg p-2 sm:p-4 md:p-6 text-center mb-4 w-full md:w-max"
           style={{
             minHeight: '500px',
           }}
