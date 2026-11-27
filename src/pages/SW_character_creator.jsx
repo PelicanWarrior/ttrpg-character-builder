@@ -2195,120 +2195,116 @@ export default function SWEotECharacterCreator() {
           )}
           
           {talentTreeTab === 'Career Tree' && selectedSpecialization ? (
-            <table
-                className="border-separate text-center text-xs sm:text-sm w-full"
-                style={{ borderSpacing: '0', width: 'max-content', minWidth: '100%' }}
-              >
-                <tbody>
-                  {Array.from({ length: 9 }, (_, rowIndex) => {
-                    const expValues = [5, 10, 15, 20, 25];
-                    const isTalentRow = rowIndex % 2 === 0 && rowIndex < 10;
-                    const adjustedRowIndex = Math.floor(rowIndex / 2);
-                    const expToShow = isTalentRow ? expValues[adjustedRowIndex] : null;
-                    return (
-                      <tr key={rowIndex} className="bg-gray-100" style={{ height: isTalentRow ? 'auto' : '16px' }}>
-                        {Array.from({ length: 7 }, (_, colIndex) => {
-                          const talentIndex = Math.floor(colIndex / 2);
-                          const isTalentBox = colIndex % 2 === 0 && colIndex < 8 && isTalentRow;
-                          const index = adjustedRowIndex * 4 + talentIndex;
-                          const talent = isTalentBox ? getTalentTreeData()[index] : null;
-                          return (
-                            <td key={colIndex} className={isTalentBox ? 'p-2 align-top' : 'p-2'} style={{
-                              position: 'relative',
-                              border: isTalentBox ? '2px solid black' : 'none',
-                              width: isTalentBox ? '388.8px' : '16px',
-                              height: isTalentBox ? '176px' : '16px',
-                            }}>
-                              {isTalentBox && (
-                                <div
-                                  className="talent-box"
-                                  style={{
-                                    width: '388.8px',
-                                    height: '176px',
-                                    textAlign: 'left',
-                                    padding: '8px',
-                                    position: 'relative',
-                                    boxSizing: 'border-box',
-                                    cursor: clickableTalents.includes(index) ? 'pointer' : 'not-allowed',
-                                    backgroundColor: selectedTalents.includes(index) ? '#ffff00' : (clickableTalents.includes(index) ? '#e0f7fa' : '#f0f0f0'),
-                                  }}
-                                  onClick={() => handleTalentClick(index)}
-                                >
-                                  <div className="border-b-2 border-black pb-1 font-semibold">
-                                    {talent ? `${talent.name} (${talent.activation})` : 'N/A (N/A)'}
-                                  </div>
-                                  <div className="text-xs text-gray-700 mt-1">
-                                    {talent ? talent.description : 'No ability assigned'}
-                                  </div>
-                                  <div className="absolute bottom-2 right-2 text-right text-xs">
-                                    <div>{expToShow} EXP</div>
-                                  </div>
+            <div className="w-full">
+              {Array.from({ length: 9 }, (_, rowIndex) => {
+                const expValues = [5, 10, 15, 20, 25];
+                const isTalentRow = rowIndex % 2 === 0 && rowIndex < 10;
+                const adjustedRowIndex = Math.floor(rowIndex / 2);
+                const expToShow = isTalentRow ? expValues[adjustedRowIndex] : null;
+                return (
+                  <div key={rowIndex} className="flex gap-1 w-full" style={{ minHeight: isTalentRow ? 'auto' : '16px' }}>
+                    {Array.from({ length: 7 }, (_, colIndex) => {
+                      const talentIndex = Math.floor(colIndex / 2);
+                      const isTalentBox = colIndex % 2 === 0 && colIndex < 8 && isTalentRow;
+                      const index = adjustedRowIndex * 4 + talentIndex;
+                      const talent = isTalentBox ? getTalentTreeData()[index] : null;
+                      return (
+                        <div key={colIndex} style={{
+                          flex: isTalentBox ? '0 0 388.8px' : '0 0 16px',
+                          minWidth: isTalentBox ? '388.8px' : '16px',
+                          position: 'relative',
+                          border: isTalentBox ? '2px solid black' : 'none',
+                          height: isTalentBox ? '176px' : '16px',
+                        }}>
+                          {isTalentBox && (
+                            <div
+                              className="talent-box"
+                              style={{
+                                width: '388.8px',
+                                height: '176px',
+                                textAlign: 'left',
+                                padding: '8px',
+                                position: 'relative',
+                                boxSizing: 'border-box',
+                                cursor: clickableTalents.includes(index) ? 'pointer' : 'not-allowed',
+                                backgroundColor: selectedTalents.includes(index) ? '#ffff00' : (clickableTalents.includes(index) ? '#e0f7fa' : '#f0f0f0'),
+                              }}
+                              onClick={() => handleTalentClick(index)}
+                            >
+                              <div className="border-b-2 border-black pb-1 font-semibold">
+                                {talent ? `${talent.name} (${talent.activation})` : 'N/A (N/A)'}
+                              </div>
+                              <div className="text-xs text-gray-700 mt-1">
+                                {talent ? talent.description : 'No ability assigned'}
+                              </div>
+                              <div className="absolute bottom-2 right-2 text-right text-xs">
+                                <div>{expToShow} EXP</div>
+                              </div>
 
-                                  {selectedTalents.includes(index) && talent?.requiresChoice && (
-                                    <div className="absolute inset-x-0 bottom-12 left-0 right-0 px-2">
-                                      <select
-                                        value={talentChoices[index] || ''}
-                                        onChange={(e) => {
-                                          const value = e.target.value;
-                                          setTalentChoices(prev => ({ ...prev, [index]: value }));
-                                        }}
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="w-full text-xs border border-black rounded px-1 py-0.5"
-                                      >
-                                        <option value="">Choose...</option>
-                                        {talent.choiceType && getSkillsByType(talent.choiceType).map(skill => (
-                                          <option key={skill} value={skill}>{skill}</option>
-                                        ))}
-                                      </select>
-                                    </div>
-                                  )}
-
-                                  {selectedTalents.includes(index) && talent?.isDedication && (
-                                    <div className="absolute inset-x-0 bottom-12 left-0 right-0 px-2">
-                                      <select
-                                        value={talentChoices[index] || ''}
-                                        onChange={(e) => {
-                                          const value = e.target.value;
-                                          handleDedicationChoice(index, value);
-                                        }}
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="w-full text-xs border border-black rounded px-1 py-0.5"
-                                      >
-                                        <option value="">Choose Characteristic...</option>
-                                        {CHARACTERISTICS.map(char => (
-                                          <option key={char} value={char} disabled={getBaseStatValue(char.toLowerCase()) >= 6}>
-                                            {char} ({getBaseStatValue(char.toLowerCase())})
-                                          </option>
-                                        ))}
-                                      </select>
-                                    </div>
-                                  )}
+                              {selectedTalents.includes(index) && talent?.requiresChoice && (
+                                <div className="absolute inset-x-0 bottom-12 left-0 right-0 px-2">
+                                  <select
+                                    value={talentChoices[index] || ''}
+                                    onChange={(e) => {
+                                      const value = e.target.value;
+                                      setTalentChoices(prev => ({ ...prev, [index]: value }));
+                                    }}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="w-full text-xs border border-black rounded px-1 py-0.5"
+                                  >
+                                    <option value="">Choose...</option>
+                                    {talent.choiceType && getSkillsByType(talent.choiceType).map(skill => (
+                                      <option key={skill} value={skill}>{skill}</option>
+                                    ))}
+                                  </select>
                                 </div>
                               )}
-                              {isTalentBox && talent && talent.links && talent.links.length > 0 && (
-                                <>
-                                  {talent.links.includes('Up') && adjustedRowIndex > 0 && (
-                                    <div style={{ position: 'absolute', top: '-26px', left: '50%', width: '2px', height: '26px', backgroundColor: 'black', transform: 'translateX(-50%)' }} />
-                                  )}
-                                  {talent.links.includes('Down') && adjustedRowIndex < 4 && (
-                                    <div style={{ position: 'absolute', bottom: '-26px', left: '50%', width: '2px', height: '26px', backgroundColor: 'black', transform: 'translateX(-50%)' }} />
-                                  )}
-                                  {talent.links.includes('Left') && talentIndex > 0 && (
-                                    <div style={{ position: 'absolute', top: '50%', left: '-10px', width: '10px', height: '2px', backgroundColor: 'black', transform: 'translateY(-50%)' }} />
-                                  )}
-                                  {talent.links.includes('Right') && talentIndex < 3 && (
-                                    <div style={{ position: 'absolute', top: '50%', right: '-10px', width: '10px', height: '2px', backgroundColor: 'black', transform: 'translateY(-50%)' }} />
-                                  )}
-                                </>
+
+                              {selectedTalents.includes(index) && talent?.isDedication && (
+                                <div className="absolute inset-x-0 bottom-12 left-0 right-0 px-2">
+                                  <select
+                                    value={talentChoices[index] || ''}
+                                    onChange={(e) => {
+                                      const value = e.target.value;
+                                      handleDedicationChoice(index, value);
+                                    }}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="w-full text-xs border border-black rounded px-1 py-0.5"
+                                  >
+                                    <option value="">Choose Characteristic...</option>
+                                    {CHARACTERISTICS.map(char => (
+                                      <option key={char} value={char} disabled={getBaseStatValue(char.toLowerCase()) >= 6}>
+                                        {char} ({getBaseStatValue(char.toLowerCase())})
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
                               )}
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                            </div>
+                          )}
+                          {isTalentBox && talent && talent.links && talent.links.length > 0 && (
+                            <>
+                              {talent.links.includes('Up') && adjustedRowIndex > 0 && (
+                                <div style={{ position: 'absolute', top: '-26px', left: '50%', width: '2px', height: '26px', backgroundColor: 'black', transform: 'translateX(-50%)' }} />
+                              )}
+                              {talent.links.includes('Down') && adjustedRowIndex < 4 && (
+                                <div style={{ position: 'absolute', bottom: '-26px', left: '50%', width: '2px', height: '26px', backgroundColor: 'black', transform: 'translateX(-50%)' }} />
+                              )}
+                              {talent.links.includes('Left') && talentIndex > 0 && (
+                                <div style={{ position: 'absolute', top: '50%', left: '-10px', width: '10px', height: '2px', backgroundColor: 'black', transform: 'translateY(-50%)' }} />
+                              )}
+                              {talent.links.includes('Right') && talentIndex < 3 && (
+                                <div style={{ position: 'absolute', top: '50%', right: '-10px', width: '10px', height: '2px', backgroundColor: 'black', transform: 'translateY(-50%)' }} />
+                              )}
+                            </>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
           ) : !selectedSpecialization && talentTreeTab === 'Career Tree' ? (
             <p className="text-gray-700">Select a specialization to view its talent tree.</p>
           ) : null}
@@ -2359,53 +2355,24 @@ export default function SWEotECharacterCreator() {
                         const merged = new Set();
                         
                         return (
-                              <table
-                              className="border-separate text-center text-xs sm:text-sm w-full"
-                              style={{ borderSpacing: '0', width: '100%', minWidth: '1650px' }}
-                            >
-                              <tbody>
+                              <div className="w-full">
                                 {gridData.map((row, rowIndex) => (
-                                  <>
-                                    {/* Empty row above each line of abilities (except top row) */}
+                                  <div key={rowIndex} className="flex gap-1 w-full" style={{ minHeight: '176px' }}>
+                                    {/* Empty row spacing above each line of abilities (except top row) */}
                                     {rowIndex !== 0 && (
-                                      <tr key={`empty-${rowIndex}`}>
-                                        {row.map((cell, colIndex) => {
-                                          const cellKey = `empty-${rowIndex}-${colIndex}`;
-                                          let colSpan = 1;
-                                          if (cell.talentId) {
-                                            for (let i = colIndex + 1; i < row.length; i++) {
-                                              if (row[i].talentId === cell.talentId) {
-                                                colSpan++;
-                                              } else {
-                                                break;
-                                              }
-                                            }
-                                          }
-                                          // Skip if this cell was already counted in a previous colspan
-                                          if (colIndex > 0 && row[colIndex - 1].talentId === cell.talentId) {
-                                            return null;
-                                          }
-                                          return (
-                                            <>
-                                              <td key={cellKey} style={{ border: 'none', width: `${300 * colSpan}px`, height: '10px' }}></td>
-                                              <td key={`${cellKey}-spacer`} style={{ border: 'none', width: '10px', height: '10px' }}></td>
-                                            </>
-                                          );
-                                        })}
-                                      </tr>
+                                      <div style={{ width: '100%', height: '10px' }}></div>
                                     )}
-                                    <tr key={rowIndex} className="bg-gray-100">
                                     {rowIndex === 0 ? (
                                       // Top row: single cell stretches across all columns (abilities + empty boxes)
-                                      <td
-                                        key="top-ability"
-                                        colSpan={row.length * 2}
-                                        className="p-2 align-top"
+                                      <div
                                         style={{
                                           position: 'relative',
                                           border: row[0].talent ? '2px solid black' : 'none',
                                           width: `${300 * row.length + 10 * (row.length - 1)}px`,
                                           height: '176px',
+                                          padding: '8px',
+                                          boxSizing: 'border-box',
+                                          backgroundColor: '#f0f0f0',
                                         }}
                                       >
                                         {row[0].talent && (
@@ -2416,12 +2383,11 @@ export default function SWEotECharacterCreator() {
                                             <div className="text-right text-xs font-bold mt-auto">{row[0].cost} EXP</div>
                                           </div>
                                         )}
-                                      </td>
+                                      </div>
                                     ) : (
                                       row.map((cell, colIndex) => {
                                         const cellKey = `${rowIndex}-${colIndex}`;
                                         if (merged.has(cellKey)) return null;
-                                        // ...existing code...
                                         let colSpan = 1;
                                         if (cell.talentId) {
                                           for (let i = colIndex + 1; i < row.length; i++) {
@@ -2434,16 +2400,16 @@ export default function SWEotECharacterCreator() {
                                           }
                                         }
                                         return (
-                                          <>
-                                            <td
-                                              key={cellKey}
-                                              colSpan={colSpan}
-                                              className="p-2 align-top"
+                                          <div key={cellKey}>
+                                            <div
                                               style={{
                                                 position: 'relative',
                                                 border: cell.talent ? '2px solid black' : 'none',
                                                 width: cell.talent ? `${300 * colSpan}px` : '0px',
                                                 height: '176px',
+                                                padding: '8px',
+                                                boxSizing: 'border-box',
+                                                backgroundColor: '#f0f0f0',
                                               }}
                                             >
                                               {cell.talent && (
@@ -2475,17 +2441,15 @@ export default function SWEotECharacterCreator() {
                                                   </>
                                                 );
                                               })()}
-                                            </td>
-                                            <td style={{ border: 'none', width: '10px', height: '176px' }}></td>
-                                          </>
+                                            </div>
+                                            <div style={{ border: 'none', width: '10px', height: '176px' }}></div>
+                                          </div>
                                         );
                                       })
                                     )}
-                                  </tr>
-                                  </>
+                                  </div>
                                 ))}
-                              </tbody>
-                            </table>
+                              </div>
                         );
                       })()}
                     </div>
