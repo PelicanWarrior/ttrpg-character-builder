@@ -1012,7 +1012,7 @@ export default function SelectTTRPG() {
       <h1 className="text-5xl font-bold text-center text-gray-800 mb-4">Select TTRPG</h1>
       <p className="text-center text-2xl mb-12 text-gray-700">
         Welcome {username}
-        {isAdmin && <span className="text-red-600 font-bold"> (Admin)</span>}
+        {isAdmin && <span className="text-red-600 font-bold"> (Admin!)</span>}
       </p>
 
       {/* Settings and Log Out Buttons */}
