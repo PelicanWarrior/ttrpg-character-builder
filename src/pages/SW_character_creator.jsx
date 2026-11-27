@@ -2207,7 +2207,6 @@ export default function SWEotECharacterCreator() {
           
           {talentTreeTab === 'Career Tree' && selectedSpecialization ? (
             <div
-              className="flex"
               style={{ width: 'max-content', minWidth: '1650px', minHeight: '950px' }}
             >
               <table
@@ -2375,7 +2374,7 @@ export default function SWEotECharacterCreator() {
                         const merged = new Set();
                         
                         return (
-                          <div className="flex" style={{ width: 'max-content', minWidth: '1650px', margin: '0 auto', overflowX: 'auto', overflowY: 'auto' }}>
+                          <div style={{ width: 'max-content', minWidth: '1650px', margin: '0 auto' }}>
                             <table
                               className="border-separate text-center text-xs sm:text-sm"
                               style={{ borderSpacing: '0', width: '100%', minWidth: '1650px' }}
