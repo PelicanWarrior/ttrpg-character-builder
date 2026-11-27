@@ -2159,9 +2159,12 @@ export default function SWEotECharacterCreator() {
           className="border-2 border-black rounded-lg p-2 sm:p-4 md:p-6 w-full text-center mb-4 overflow-auto"
           style={{
             minHeight: '500px',
-            touchAction: 'pan-x pan-y',
+            maxHeight: '100vh',
+            touchAction: 'manipulation',
             WebkitOverflowScrolling: 'touch',
             overscrollBehavior: 'contain',
+            overflowX: 'auto',
+            overflowY: 'auto',
           }}
         >
           <h2 className="font-bold text-base sm:text-lg md:text-xl mb-4">Talent Tree</h2>
@@ -2372,7 +2375,7 @@ export default function SWEotECharacterCreator() {
                         const merged = new Set();
                         
                         return (
-                          <div className="flex" style={{ width: 'max-content', minWidth: '1650px', margin: '0 auto', overflow: 'auto' }}>
+                          <div className="flex" style={{ width: 'max-content', minWidth: '1650px', margin: '0 auto', overflowX: 'auto', overflowY: 'auto' }}>
                             <table
                               className="border-separate text-center text-xs sm:text-sm"
                               style={{ borderSpacing: '0', width: '100%', minWidth: '1650px' }}
