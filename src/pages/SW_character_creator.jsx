@@ -2202,7 +2202,8 @@ export default function SWEotECharacterCreator() {
                 const adjustedRowIndex = Math.floor(rowIndex / 2);
                 const expToShow = isTalentRow ? expValues[adjustedRowIndex] : null;
                 return (
-                  <div key={rowIndex} className="flex gap-1 w-full" style={{ minHeight: isTalentRow ? 'auto' : '16px' }}>
+                  <div key={rowIndex} style={{ width: '100%', overflowX: 'auto', overflowY: 'visible' }}>
+                    <div className="flex gap-1" style={{ minHeight: isTalentRow ? 'auto' : '16px', width: 'max-content', minWidth: '100%' }}>
                     {Array.from({ length: 7 }, (_, colIndex) => {
                       const talentIndex = Math.floor(colIndex / 2);
                       const isTalentBox = colIndex % 2 === 0 && colIndex < 8 && isTalentRow;
@@ -2301,6 +2302,7 @@ export default function SWEotECharacterCreator() {
                         </div>
                       );
                     })}
+                    </div>
                   </div>
                 );
               })}
@@ -2355,9 +2357,10 @@ export default function SWEotECharacterCreator() {
                         const merged = new Set();
                         
                         return (
-                              <div className="w-full">
+                              <div style={{ width: '100%', overflowX: 'auto', overflowY: 'visible' }}>
+                                <div className="flex gap-1" style={{ width: 'max-content', minWidth: '100%' }}>
                                 {gridData.map((row, rowIndex) => (
-                                  <div key={rowIndex} className="flex gap-1 w-full" style={{ minHeight: '176px' }}>
+                                  <div key={rowIndex} style={{ minHeight: '176px' }}>
                                     {/* Empty row spacing above each line of abilities (except top row) */}
                                     {rowIndex !== 0 && (
                                       <div style={{ width: '100%', height: '10px' }}></div>
@@ -2449,6 +2452,7 @@ export default function SWEotECharacterCreator() {
                                     )}
                                   </div>
                                 ))}
+                                </div>
                               </div>
                         );
                       })()}
