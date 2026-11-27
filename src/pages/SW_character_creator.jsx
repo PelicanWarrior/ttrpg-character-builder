@@ -2202,8 +2202,7 @@ export default function SWEotECharacterCreator() {
                 const adjustedRowIndex = Math.floor(rowIndex / 2);
                 const expToShow = isTalentRow ? expValues[adjustedRowIndex] : null;
                 return (
-                  <div key={rowIndex} style={{ width: '100%', overflowX: 'auto', overflowY: 'visible' }}>
-                    <div className="flex gap-1" style={{ minHeight: isTalentRow ? 'auto' : '16px', width: 'max-content', minWidth: '100%' }}>
+                  <div key={rowIndex} className="flex gap-1" style={{ minHeight: isTalentRow ? 'auto' : '16px' }}>
                     {Array.from({ length: 7 }, (_, colIndex) => {
                       const talentIndex = Math.floor(colIndex / 2);
                       const isTalentBox = colIndex % 2 === 0 && colIndex < 8 && isTalentRow;
@@ -2302,8 +2301,6 @@ export default function SWEotECharacterCreator() {
                         </div>
                       );
                     })}
-                    </div>
-                  </div>
                 );
               })}
             </div>
@@ -2357,8 +2354,7 @@ export default function SWEotECharacterCreator() {
                         const merged = new Set();
                         
                         return (
-                              <div style={{ width: '100%', overflowX: 'auto', overflowY: 'visible' }}>
-                                <div className="flex gap-1" style={{ width: 'max-content', minWidth: '100%' }}>
+                              <div className="flex gap-1" style={{ width: 'max-content' }}>
                                 {gridData.map((row, rowIndex) => (
                                   <div key={rowIndex} style={{ minHeight: '176px' }}>
                                     {/* Empty row spacing above each line of abilities (except top row) */}
@@ -2452,8 +2448,6 @@ export default function SWEotECharacterCreator() {
                                     )}
                                   </div>
                                 ))}
-                                </div>
-                              </div>
                         );
                       })()}
                     </div>
