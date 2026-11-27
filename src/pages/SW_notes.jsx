@@ -3047,7 +3047,7 @@ export default function SWNotes() {
               {/* Race, Picture, and Description */}
               {!editingNPCId && (
                 <>
-                  <div className="mb-4" style={{ overflow: 'hidden' }}>
+                  <div className="mb-4">
                     {(() => {
                       console.log('NPC PictureID:', selectedNPC.PictureID, 'for NPC:', selectedNPC.Name);
                       if (selectedNPC.PictureID) {
