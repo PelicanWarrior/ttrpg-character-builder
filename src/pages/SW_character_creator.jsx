@@ -2155,7 +2155,7 @@ export default function SWEotECharacterCreator() {
       )}
 
       {selectedRace && activeTab === 'Talent Tree' && specializations.length > 0 && (
-        <div className="text-center mb-4 w-full md:w-max">
+        <div className="text-center mb-4 w-full">
           <h2 className="font-bold text-base sm:text-lg md:text-xl mb-4">Talent Tree</h2>
           
           {isAdmin && (
@@ -2195,10 +2195,11 @@ export default function SWEotECharacterCreator() {
           )}
           
           {talentTreeTab === 'Career Tree' && selectedSpecialization ? (
-            <div
-              style={{ width: 'max-content', minWidth: '1650px', minHeight: '950px' }}
-            >
-              <table
+            <div style={{ width: '100%', overflowX: 'auto', overflowY: 'visible', touchAction: 'pan-y', WebkitOverflowScrolling: 'touch' }}>
+              <div
+                style={{ width: 'max-content', minWidth: '1650px', minHeight: '950px' }}
+              >
+                <table
                 className="border-separate text-center text-xs sm:text-sm"
                 style={{ borderSpacing: '0', width: 'max-content', minWidth: '1600px' }}
               >
@@ -2313,6 +2314,7 @@ export default function SWEotECharacterCreator() {
                 </tbody>
               </table>
             </div>
+            </div>
           ) : !selectedSpecialization && talentTreeTab === 'Career Tree' ? (
             <p className="text-gray-700">Select a specialization to view its talent tree.</p>
           ) : null}
@@ -2363,8 +2365,9 @@ export default function SWEotECharacterCreator() {
                         const merged = new Set();
                         
                         return (
-                          <div style={{ width: 'max-content', minWidth: '1650px', margin: '0 auto' }}>
-                            <table
+                          <div style={{ width: '100%', overflowX: 'auto', overflowY: 'visible', touchAction: 'pan-y', WebkitOverflowScrolling: 'touch' }}>
+                            <div style={{ width: 'max-content', minWidth: '1650px', margin: '0 auto' }}>
+                              <table
                               className="border-separate text-center text-xs sm:text-sm"
                               style={{ borderSpacing: '0', width: '100%', minWidth: '1650px' }}
                             >
@@ -2490,7 +2493,8 @@ export default function SWEotECharacterCreator() {
                                   </>
                                 ))}
                               </tbody>
-                          </table>
+                            </table>
+                          </div>
                           </div>
                         );
                       })()}
