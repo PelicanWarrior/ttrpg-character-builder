@@ -2200,11 +2200,10 @@ export default function SWEotECharacterCreator() {
           )}
           
           {talentTreeTab === 'Career Tree' && selectedSpecialization ? (
-            <div style={{ overflowX: 'auto', overflowY: 'hidden', width: '100%', WebkitOverflowScrolling: 'touch', touchAction: 'pan-x' }}>
-              <div
-                style={{ width: 'max-content', minWidth: '1650px', minHeight: '950px' }}
-              >
-                <table
+            <div
+              style={{ width: 'max-content', minWidth: '1650px', minHeight: '950px' }}
+            >
+              <table
                 className="border-separate text-center text-xs sm:text-sm"
                 style={{ borderSpacing: '0', width: 'max-content', minWidth: '1600px' }}
               >
@@ -2319,7 +2318,6 @@ export default function SWEotECharacterCreator() {
                 </tbody>
               </table>
             </div>
-            </div>
           ) : !selectedSpecialization && talentTreeTab === 'Career Tree' ? (
             <p className="text-gray-700">Select a specialization to view its talent tree.</p>
           ) : null}
@@ -2370,9 +2368,8 @@ export default function SWEotECharacterCreator() {
                         const merged = new Set();
                         
                         return (
-                          <div style={{ overflowX: 'auto', overflowY: 'hidden', width: '100%', WebkitOverflowScrolling: 'touch', touchAction: 'pan-x' }}>
-                            <div style={{ width: 'max-content', minWidth: '1650px', margin: '0 auto' }}>
-                              <table
+                          <div style={{ width: 'max-content', minWidth: '1650px', margin: '0 auto' }}>
+                            <table
                               className="border-separate text-center text-xs sm:text-sm"
                               style={{ borderSpacing: '0', width: '100%', minWidth: '1650px' }}
                             >
@@ -2498,8 +2495,7 @@ export default function SWEotECharacterCreator() {
                                   </>
                                 ))}
                               </tbody>
-                            </table>
-                          </div>
+                          </table>
                           </div>
                         );
                       })()}
