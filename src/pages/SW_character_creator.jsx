@@ -2159,10 +2159,6 @@ export default function SWEotECharacterCreator() {
           className="border-2 border-black rounded-lg p-2 sm:p-4 md:p-6 w-full text-center mb-4"
           style={{
             minHeight: '500px',
-            overflowX: 'auto',
-            overflowY: 'visible',
-            touchAction: 'pan-y',
-            WebkitOverflowScrolling: 'touch',
           }}
         >
           <h2 className="font-bold text-base sm:text-lg md:text-xl mb-4">Talent Tree</h2>
