@@ -480,6 +480,7 @@ export default function MMCharacterCreator() {
                         gap: '0.75rem',
                         width: '100%',
                         overflowX: 'auto',
+                        touchAction: 'pan-y',
                       }}
                     >
                       <div style={{ flex: '0 0 30rem', maxWidth: '30rem' }}>
