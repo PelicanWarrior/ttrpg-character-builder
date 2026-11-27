@@ -2156,15 +2156,13 @@ export default function SWEotECharacterCreator() {
 
       {selectedRace && activeTab === 'Talent Tree' && specializations.length > 0 && (
         <div
-          className="border-2 border-black rounded-lg p-2 sm:p-4 md:p-6 w-full text-center mb-4 overflow-auto"
+          className="border-2 border-black rounded-lg p-2 sm:p-4 md:p-6 w-full text-center mb-4"
           style={{
             minHeight: '500px',
-            maxHeight: '100vh',
-            touchAction: 'manipulation',
-            WebkitOverflowScrolling: 'touch',
-            overscrollBehavior: 'contain',
             overflowX: 'auto',
-            overflowY: 'auto',
+            overflowY: 'visible',
+            touchAction: 'pan-y',
+            WebkitOverflowScrolling: 'touch',
           }}
         >
           <h2 className="font-bold text-base sm:text-lg md:text-xl mb-4">Talent Tree</h2>
