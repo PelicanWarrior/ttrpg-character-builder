@@ -577,7 +577,9 @@ export default function SWNotes() {
 
       if (npcError) throw npcError;
 
-      setExistingNPCsList(playerNPCs || []);
+      setExistingNPCsList((playerNPCs || []).sort((a, b) =>
+        (a.Name || '').localeCompare(b.Name || '', undefined, { sensitivity: 'base' })
+      ));
     } catch (err) {
       console.error('Failed to load existing NPCs:', err);
       console.error('Error details:', err);
@@ -595,7 +597,9 @@ export default function SWNotes() {
 
       if (notesError) throw notesError;
 
-      setExistingNotesList(notes || []);
+      setExistingNotesList((notes || []).sort((a, b) =>
+        (a.Place_Name || '').localeCompare(b.Place_Name || '', undefined, { sensitivity: 'base' })
+      ));
     } catch (err) {
       console.error('Failed to load existing notes:', err);
       console.error('Error details:', err);
@@ -2350,7 +2354,7 @@ export default function SWNotes() {
 
 
 
-              {/* Inline Add Note Form - appears to the right of the dropdown */}
+              {/* Inline Add Note Form */}
               {showInlineAddNote === place.id && (
                 <div
                   style={{
@@ -3281,7 +3285,7 @@ export default function SWNotes() {
         </div>
       )}
 
-      {/* Inline Add NPC Form - appears to the right of the dropdown */}
+      {/* Inline Add NPC Form */}
       {showInlineAddNPC && (
         <div
           style={{
@@ -4131,11 +4135,8 @@ export default function SWNotes() {
                   </button>
                 )}
                 <button
-                  onClick={() => {
-                    setInlineAddNotePos({
-                      top: dropdownPos.top,
-                      left: dropdownPos.left + 160,
-                    });
+                  onClick={(e) => {
+                    setInlineAddNotePos(getAnchoredPopupPosition(e.currentTarget, 320, 320));
                     setShowInlineAddNote(place.id);
                     setInlinePlaceName('');
                     setInlineDescription('');
@@ -4146,11 +4147,10 @@ export default function SWNotes() {
                   Add Note
                 </button>
                 <button
-                  onClick={() => {
-                    setInlineAddNPCPos({
-                      top: dropdownPos.top,
-                      left: dropdownPos.left + 160,
-                    });
+                  onClick={(e) => {
+                    setInlineAddNPCPos(
+                      getAnchoredPopupPosition(e.currentTarget, 500, window.innerHeight * 0.8)
+                    );
                     setShowInlineAddNPC(place.id);
                     setShowDropdown(null);
                   }}
@@ -4169,11 +4169,9 @@ export default function SWNotes() {
                 </button>
                 <button
                   onClick={async (e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    setAddExistingNPCPos({
-                      top: rect.bottom + window.scrollY,
-                      left: rect.left + window.scrollX + 160,
-                    });
+                    setAddExistingNPCPos(
+                      getAnchoredPopupPosition(e.currentTarget, 500, window.innerHeight * 0.8)
+                    );
                     setShowAddExistingNPC(place.id);
                     setSelectedExistingNPC(null);
                     setShowDropdown(null);
@@ -4185,11 +4183,9 @@ export default function SWNotes() {
                 </button>
                 <button
                   onClick={async (e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    setAddExistingNotePos({
-                      top: rect.bottom + window.scrollY,
-                      left: rect.left + window.scrollX + 160,
-                    });
+                    setAddExistingNotePos(
+                      getAnchoredPopupPosition(e.currentTarget, 500, window.innerHeight * 0.8)
+                    );
                     setShowAddExistingNote(place.id);
                     setSelectedExistingNote(null);
                     setShowDropdown(null);
