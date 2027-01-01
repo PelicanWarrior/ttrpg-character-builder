@@ -660,7 +660,7 @@ export default function AddNPCModal({ isOpen, onClose, onSave, campaignId, npcTo
                 const el = document.getElementById('npc-skill-select');
                 addToList(el.value, selectedSkills, setSelectedSkills);
               }}
-              style={{ padding: '8px 12px', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+              style={{ padding: '8px 12px', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold', whiteSpace: 'nowrap' }}
             >Add</button>
           </div>
           {selectedSkills.length > 0 && (
@@ -690,7 +690,7 @@ export default function AddNPCModal({ isOpen, onClose, onSave, campaignId, npcTo
                 const el = document.getElementById('npc-ability-select');
                 addToList(el.value, selectedAbilities, setSelectedAbilities);
               }}
-              style={{ padding: '8px 12px', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+              style={{ padding: '8px 12px', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold', whiteSpace: 'nowrap' }}
             >Add</button>
           </div>
           {selectedAbilities.length > 0 && (
@@ -705,7 +705,7 @@ export default function AddNPCModal({ isOpen, onClose, onSave, campaignId, npcTo
           )}
         </div>
 
-        {/* Equipment multi-select */}
+        {/* Force Abilities multi-select */}
         <div style={{ gridColumn: '1 / -1' }}>
           <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', marginBottom: '4px' }}>Force Abilities</label>
           <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
@@ -720,7 +720,7 @@ export default function AddNPCModal({ isOpen, onClose, onSave, campaignId, npcTo
                 const el = document.getElementById('npc-force-ability-select');
                 addToList(el.value, selectedForceAbilities, setSelectedForceAbilities);
               }}
-              style={{ padding: '8px 12px', backgroundColor: '#4f46e5', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+              style={{ padding: '8px 12px', backgroundColor: '#4f46e5', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold', whiteSpace: 'nowrap' }}
             >Add</button>
           </div>
           {selectedForceAbilities.length > 0 && (
@@ -750,12 +750,12 @@ export default function AddNPCModal({ isOpen, onClose, onSave, campaignId, npcTo
                 const el = document.getElementById('npc-equipment-select');
                 addToList(el.value, selectedEquipment, setSelectedEquipment);
               }}
-              style={{ padding: '8px 12px', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+              style={{ padding: '8px 12px', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold', whiteSpace: 'nowrap' }}
             >Add</button>
             <button
               type="button"
               onClick={() => setShowCreateEquipmentBox((prev) => !prev)}
-              style={{ padding: '8px 12px', backgroundColor: '#f59e0b', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+              style={{ padding: '8px 12px', backgroundColor: '#f59e0b', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold', whiteSpace: 'nowrap' }}
             >
               {showCreateEquipmentBox ? 'Cancel' : 'Create'}
             </button>

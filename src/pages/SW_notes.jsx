@@ -2907,7 +2907,7 @@ export default function SWNotes() {
                     <div>
                       <label className="block font-medium text-gray-700 mb-1">Skills</label>
                       <div className="flex gap-2">
-                        <select id="edit-npc-skill-select" className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
+                        <select id="edit-npc-skill-select" className="w-40 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
                           <option value="">-- Select Skill --</option>
                           {skillsList.map((skill) => (
                             <option key={skill.id} value={skill.skill}>{skill.skill}</option>
@@ -2938,7 +2938,7 @@ export default function SWNotes() {
                     <div>
                       <label className="block font-medium text-gray-700 mb-1">Abilities</label>
                       <div className="flex gap-2">
-                        <select id="edit-npc-ability-select" className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
+                        <select id="edit-npc-ability-select" className="w-40 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
                           <option value="">-- Select Ability --</option>
                           {abilitiesList.map((a) => (
                             <option key={a.id} value={a.ability}>{a.ability}</option>
@@ -2968,7 +2968,7 @@ export default function SWNotes() {
                     <div>
                       <label className="block font-medium text-gray-700 mb-1">Force Abilities</label>
                       <div className="flex gap-2">
-                        <select id="edit-npc-force-ability-select" className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
+                        <select id="edit-npc-force-ability-select" className="w-40 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
                           <option value="">-- Select Force Ability --</option>
                           {forceTalentsList.map((a) => (
                             <option key={a.id} value={a.talent_name}>{a.talent_name}</option>
@@ -2999,7 +2999,7 @@ export default function SWNotes() {
                     <div>
                       <label className="block font-medium text-gray-700 mb-1">Equipment</label>
                       <div className="flex gap-2">
-                        <select id="edit-npc-equipment-select" className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
+                        <select id="edit-npc-equipment-select" className="w-40 px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500">
                           <option value="">-- Select Equipment --</option>
                           {equipmentList.map((e) => (
                             <option key={e.id} value={e.name}>{e.name}</option>
